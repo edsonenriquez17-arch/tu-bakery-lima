@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tu Bakery — Café & panadería artesanal en Lima</title>
+  <meta name="description" content="Tu Bakery Lima: café de especialidad, croissants laminados a mano y pastelería horneada cada mañana. Mira la carta interactiva y pide por WhatsApp.">
+  <meta name="theme-color" content="#f5ede3">
+  <meta property="og:title" content="Tu Bakery — Lima">
+  <meta property="og:description" content="Café de especialidad y panadería artesanal. Carta interactiva y pedidos por WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a1a12'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23d8bb98'%3EB%3C/text%3E%3C/svg%3E">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1613187869034-fa8e42b2ab1c?w=1200&q=80&auto=format&fit=crop">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Bakery","name":"Tu Bakery","servesCuisine":["Café","Panadería","Pastelería"],"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"}}
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- Loader: taza que se llena -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__cup">
+      <svg viewBox="0 0 120 120" width="120" height="120">
+        <defs><clipPath id="cupClip"><path d="M22 38h66l-6 52a14 14 0 0 1-14 12H42a14 14 0 0 1-14-12z"/></clipPath></defs>
+        <g clip-path="url(#cupClip)"><rect id="loaderFill" x="0" y="104" width="120" height="80" fill="#b9814f"/><rect id="loaderFoam" x="0" y="100" width="120" height="6" fill="#f2e4d1"/></g>
+        <path d="M22 38h66l-6 52a14 14 0 0 1-14 12H42a14 14 0 0 1-14-12z" fill="none" stroke="#2a1a12" stroke-width="3"/>
+        <path d="M88 50h6a12 12 0 0 1 0 24h-9" fill="none" stroke="#2a1a12" stroke-width="3"/>
+        <path class="steam s1" d="M45 28c-5-6 5-10 0-18"/><path class="steam s2" d="M57 28c-5-6 5-10 0-18"/><path class="steam s3" d="M69 28c-5-6 5-10 0-18"/>
+      </svg>
+    </div>
+    <p class="loader__word">Tu <em>Bakery</em></p>
+    <p class="loader__pct"><span id="loaderPct">0</span>%</p>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="Tu Bakery inicio">Tu<em>Bakery</em></a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#historia">Historia</a>
+      <a href="#carta">Carta</a>
+      <a href="#horno">Del horno</a>
+      <a href="#antojo">Tu antojo</a>
+      <a href="#encargos">Por encargo</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <div class="nav__right">
+      <span class="status" id="navStatus"><i></i><b>—</b></span>
+      <button class="cart-btn magnetic" id="cartBtn" aria-label="Ver pedido">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#historia">Historia</a><a href="#carta">Carta</a><a href="#horno">Del horno</a><a href="#antojo">Tu antojo</a><a href="#encargos">Por encargo</a><a href="#visitanos">Visítanos</a>
+  </div>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__copy">
+        <p class="eyebrow reveal">Café de especialidad · Panadería artesanal · Lima</p>
+        <h1 class="hero__title" aria-label="Horneado esta mañana, servido con amor">
+          <span class="line"><span>Horneado</span></span>
+          <span class="line"><span><em>esta mañana,</em></span></span>
+          <span class="line"><span>servido con</span></span>
+          <span class="line"><span><em>amor.</em></span></span>
+        </h1>
+        <p class="hero__sub reveal">Croissants laminados a mano, lattes con arte en cada taza y pastelería que sale del horno durante todo el día.</p>
+        <div class="hero__cta reveal">
+          <a href="#carta" class="btn btn--dark magnetic">Explorar la carta</a>
+          <a href="#horno" class="btn btn--line magnetic">¿Qué sale del horno?</a>
+        </div>
+        <div class="hero__live reveal" id="heroLive"></div>
+      </div>
+
+      <div class="hero__stage" id="heroStage" aria-hidden="true">
+        <div class="blob"></div>
+        <figure class="float f1" data-depth="18"><div class="ph" data-img="latte-casa" data-w="800" data-sizes="(max-width:900px) 50vw, 25vw"></div></figure>
+        <figure class="float f2" data-depth="34"><div class="ph" data-img="hero-bg" data-w="700" data-sizes="(max-width:900px) 40vw, 20vw"></div></figure>
+        <figure class="float f3" data-depth="26"><div class="ph" data-img="cheesecake" data-w="700" data-sizes="(max-width:900px) 45vw, 22vw"></div></figure>
+        <div class="badge">
+          <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <text><textPath href="#circ">HORNEADO CADA MAÑANA · TU BAKERY · LIMA · </textPath></text></svg>
+          <span>☕</span>
+        </div>
+      </div>
+      <a href="#carta" class="hero__scroll" aria-label="Bajar a la carta"><i></i></a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__inner">
+        <span>Croissant de mantequilla ✺ Latte de la casa ✺ Cinnamon roll ✺ Cheesecake de maracuyá ✺ Iced matcha ✺ Alfajores ✺&nbsp;</span>
+        <span>Croissant de mantequilla ✺ Latte de la casa ✺ Cinnamon roll ✺ Cheesecake de maracuyá ✺ Iced matcha ✺ Alfajores ✺&nbsp;</span>
+      </div>
+    </div>
+
+
+    <!-- HISTORIA -->
+    <section class="story" id="historia">
+      <div class="story__head">
+        <p class="eyebrow reveal">— Nuestro oficio</p>
+        <h2 class="h2 reveal">Pan con <em>paciencia,</em><br>café con <em>origen.</em></h2>
+        <p class="sec-head__sub reveal">Empezamos cada día antes de que salga el sol. Masa madre que fermenta despacio, mantequilla de verdad y granos peruanos tostados para resaltar su dulzor. Sin atajos.</p>
+      </div>
+      <div class="story__grid">
+        <figure class="story__img s1 reveal-img" data-parallax="50"><div class="ph" data-img="story-1" data-w="1000" data-sizes="(max-width:900px) 92vw, 40vw"></div></figure>
+        <figure class="story__img s2 reveal-img" data-parallax="80"><div class="ph" data-img="story-2" data-w="900" data-sizes="(max-width:900px) 60vw, 28vw"></div></figure>
+        <figure class="story__img s3 reveal-img" data-parallax="40"><div class="ph" data-img="vitrina" data-w="900" data-sizes="(max-width:900px) 60vw, 28vw"></div></figure>
+        <div class="story__quote reveal"><p>“Un buen croissant no se apura: se lamina, se espera y se hornea con cariño.”</p><span>— El equipo de Tu Bakery</span></div>
+      </div>
+      <ul class="stats">
+        <li class="reveal"><b><span data-count="27">27</span></b><span>capas de hojaldre en cada croissant</span></li>
+        <li class="reveal" style="--d:.08s"><b><span data-count="36">36</span>h</b><span>de fermentación en nuestra masa madre</span></li>
+        <li class="reveal" style="--d:.16s"><b><span data-count="7">7</span></b><span>horneadas frescas durante el día</span></li>
+        <li class="reveal" style="--d:.24s"><b><span data-count="100">100</span>%</b><span>café de origen peruano</span></li>
+      </ul>
+    </section>
+
+    <!-- CARTA INTERACTIVA -->
+    <section class="carta" id="carta">
+      <div class="sec-head">
+        <p class="eyebrow reveal">— La carta</p>
+        <h2 class="h2 reveal">Elige tu <em>antojo</em></h2>
+        <p class="sec-head__sub reveal">Toca cualquier producto para ver detalles, personalizarlo y sumarlo a tu pedido.</p>
+      </div>
+
+      <div class="carta__bar" id="cartaBar">
+        <div class="tabs" role="tablist" id="tabs">
+          <span class="tabs__pill" id="tabsPill"></span>
+        </div>
+        <div class="carta__tools">
+          <label class="search">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="search" id="search" placeholder="Buscar en la carta…" autocomplete="off" aria-label="Buscar en la carta">
+          </label>
+          <div class="chips" id="chips">
+            <button class="chip" data-tag="top">Más pedidos</button>
+            <button class="chip" data-tag="nuevo">Nuevo</button>
+            <button class="chip" data-tag="veg">Vegetariano</button>
+            <button class="chip" data-tag="sg">Sin gluten</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="carta__cat" id="catTitle" aria-live="polite"></div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No encontramos nada con ese filtro. <button class="link" id="clearFilters">Limpiar filtros</button></p>
+      <p class="carta__note">Precios en soles (S/) e incluyen IGV.</p>
+    </section>
+
+    <!-- DEL HORNO -->
+    <section class="oven" id="horno">
+      <div class="oven__intro">
+        <p class="eyebrow reveal">— Del horno, hoy</p>
+        <h2 class="h2 reveal">Llega cuando <em>sale caliente</em></h2>
+        <p class="sec-head__sub reveal">Horneamos en tandas durante todo el día. Mira qué está saliendo ahora y qué viene después.</p>
+        <div class="oven__now" id="ovenNow"></div>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz" id="antojo">
+      <div class="quiz__card">
+        <div class="quiz__side">
+          <p class="eyebrow">— Encuentra tu antojo</p>
+          <h2 class="h2">¿No sabes <br><em>qué pedir?</em></h2>
+          <p class="sec-head__sub">Tres preguntas y te armamos el combo perfecto.</p>
+          <div class="quiz__progress"><span id="quizBar"></span></div>
+        </div>
+        <div class="quiz__body" id="quizBody" aria-live="polite"></div>
+      </div>
+    </section>
+
+
+    <!-- ESPACIO -->
+    <section class="space" aria-label="Nuestro espacio">
+      <div class="space__media" data-parallax="90"><div class="ph" data-img="space" data-w="2000" data-sizes="100vw"></div></div>
+      <div class="space__copy">
+        <p class="eyebrow">— El lugar</p>
+        <h2 class="h2">Un rincón para <em>quedarte.</em></h2>
+        <p>Mesas con luz natural, wifi y el aroma del horno de fondo. Ven a trabajar, a conversar o simplemente a darte un gusto.</p>
+        <a href="#visitanos" class="btn btn--light magnetic">Planear mi visita</a>
+      </div>
+    </section>
+
+    <!-- ENCARGOS -->
+    <section class="order-cake" id="encargos">
+      <div class="order-cake__media reveal-img"><div class="ph" data-img="cake-order" data-w="1200" data-sizes="(max-width:900px) 92vw, 45vw"></div></div>
+      <div class="order-cake__form">
+        <p class="eyebrow reveal">— Por encargo</p>
+        <h2 class="h2 reveal">Tortas para <em>tus momentos</em></h2>
+        <p class="sec-head__sub reveal">Cumpleaños, aniversarios o un “porque sí”. Cuéntanos qué imaginas y te respondemos por WhatsApp. Mínimo 48 h de anticipación.</p>
+        <form id="cakeForm" class="form" novalidate>
+          <div class="form__row">
+            <label>Tu nombre<input name="nombre" required autocomplete="name" placeholder="María"></label>
+            <label>Fecha<input name="fecha" type="date" required id="cakeDate"></label>
+          </div>
+          <fieldset class="seg"><legend>Sabor</legend>
+            <label><input type="radio" name="sabor" value="Chocolate" checked><span>Chocolate</span></label>
+            <label><input type="radio" name="sabor" value="Red velvet"><span>Red velvet</span></label>
+            <label><input type="radio" name="sabor" value="Maracuyá"><span>Maracuyá</span></label>
+            <label><input type="radio" name="sabor" value="Vainilla & frutos rojos"><span>Vainilla</span></label>
+          </fieldset>
+          <fieldset class="seg"><legend>Porciones</legend>
+            <label><input type="radio" name="porciones" value="8" checked><span>8</span></label>
+            <label><input type="radio" name="porciones" value="12"><span>12</span></label>
+            <label><input type="radio" name="porciones" value="20"><span>20</span></label>
+            <label><input type="radio" name="porciones" value="30+"><span>30+</span></label>
+          </fieldset>
+          <label>Mensaje o idea<textarea name="idea" rows="3" placeholder="“Feliz cumple, Ana” · colores pastel · flores comestibles…"></textarea></label>
+          <p class="form__err" id="cakeErr" hidden></p>
+          <button class="btn btn--dark btn--wide magnetic" type="submit">Cotizar por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="gallery" id="galeria">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow reveal">— En redes</p>
+          <h2 class="h2 reveal">Un vistazo a <em>nuestro día</em></h2>
+        </div>
+        <a class="btn btn--line magnetic" id="igLink" target="_blank" rel="noopener">Seguir en Instagram</a>
+      </div>
+      <div class="gallery__grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- VISÍTANOS -->
+    <section class="visit" id="visitanos">
+      <div class="visit__col">
+        <p class="eyebrow reveal">— Visítanos</p>
+        <h2 class="h2 reveal">Te guardamos <em>un croissant</em></h2>
+        <div class="visit__status" id="visitStatus"></div>
+        <ul class="hours" id="hours"></ul>
+        <p class="visit__addr" id="addr"></p>
+        <div class="visit__cta">
+          <a class="btn btn--dark magnetic" id="mapsLink" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn--line magnetic" id="waLink" target="_blank" rel="noopener">Escríbenos</a>
+        </div>
+      </div>
+      <div class="visit__col">
+        <div class="map"><iframe id="mapFrame" title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <p class="eyebrow" style="margin-top:48px">— Preguntas frecuentes</p>
+        <div class="faq" id="faq"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div><p class="footer__lead">¿Se te antojó algo?</p><a href="#carta" class="btn btn--light magnetic">Pedir ahora</a></div>
+      <div class="footer__cols">
+        <div><h4>Explora</h4><a href="#historia">Historia</a><a href="#carta">Carta</a><a href="#horno">Del horno</a><a href="#encargos">Por encargo</a></div>
+        <div><h4>Contacto</h4><a id="waFoot" target="_blank" rel="noopener">WhatsApp</a><a id="igFoot" target="_blank" rel="noopener">Instagram</a><a href="#visitanos">Cómo llegar</a></div>
+        <div><h4>Pagos</h4><span>Efectivo · Tarjetas</span><span>Yape · Plin</span></div>
+      </div>
+    </div>
+    <p class="footer__big" aria-hidden="true">Tu<em>Bakery</em></p>
+    <div class="footer__row">
+      <span>© <span id="year"></span> Tu Bakery · Lima, Perú</span>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <!-- Barra inferior móvil -->
+  <a href="#" class="mobile-cta" id="mobileCta" hidden>
+    <span><b id="mcCount">0</b> productos</span><span>Ver pedido · <b id="mcTotal">S/ 0</b></span>
+  </a>
+
+  <!-- Modal producto -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__sheet">
+      <button class="icon-btn modal__x" data-close aria-label="Cerrar">✕</button>
+      <div class="modal__media"><div class="ph" id="mImg"></div></div>
+      <div class="modal__body">
+        <div class="modal__tags" id="mTags"></div>
+        <h3 class="modal__title" id="mTitle"></h3>
+        <p class="modal__notes" id="mNotes"></p>
+        <p class="modal__desc" id="mDesc"></p>
+        <div id="mOpts"></div>
+        <label class="modal__note">Nota para cocina<input id="mNote" maxlength="80" placeholder="Ej. sin azúcar, bien caliente…"></label>
+        <div class="modal__pair" id="mPair"></div>
+        <div class="modal__foot">
+          <div class="qty"><button id="mMinus" aria-label="Menos">−</button><span id="mQty">1</span><button id="mPlus" aria-label="Más">+</button></div>
+          <button class="btn btn--dark btn--grow" id="mAdd">Agregar · <span id="mPrice"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer pedido -->
+  <aside class="drawer" id="drawer" aria-label="Tu pedido" hidden>
+    <div class="drawer__backdrop" data-dclose></div>
+    <div class="drawer__panel">
+      <header class="drawer__head"><h3>Tu pedido</h3><button class="icon-btn" data-dclose aria-label="Cerrar">✕</button></header>
+      <ul class="drawer__list" id="dList"></ul>
+      <div class="drawer__empty" id="dEmpty"><p>Tu bolsa está vacía.</p><a href="#carta" class="btn btn--line" data-dclose>Ver la carta</a></div>
+      <footer class="drawer__foot" id="dFoot">
+        <fieldset class="seg seg--full"><legend>Entrega</legend>
+          <label><input type="radio" name="mode" value="Recojo en tienda" checked><span>Recojo</span></label>
+          <label><input type="radio" name="mode" value="Delivery"><span>Delivery</span></label>
+          <label><input type="radio" name="mode" value="Para comer aquí"><span>En mesa</span></label>
+        </fieldset>
+        <label class="drawer__name">Nombre<input id="dName" placeholder="¿A nombre de quién?" autocomplete="name"></label>
+        <label class="drawer__name" id="dAddrWrap" hidden>Dirección y distrito<input id="dAddr" placeholder="Av. Larco 123, Miraflores" autocomplete="street-address"></label>
+        <div class="drawer__total"><span>Total</span><b id="dTotal">S/ 0</b></div>
+        <button class="btn btn--dark btn--wide" id="dSend">Enviar pedido por WhatsApp</button>
+        <button class="link" id="dClear">Vaciar pedido</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden><button class="icon-btn lightbox__x" aria-label="Cerrar">✕</button><button class="icon-btn lb-nav lb-prev" data-lbnav="-1" aria-label="Anterior">←</button><div class="ph" id="lbImg"></div><button class="icon-btn lb-nav lb-next" data-lbnav="1" aria-label="Siguiente">→</button><p class="lb-cap" id="lbCap"></p></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -510,16 +510,16 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 300; pointer-eve
 .stats li > span { display: block; margin-top: 10px; color: var(--ink-soft); font-size: 15px; max-width: 220px; }
 
 .space { position: relative; min-height: 92svh; display: grid; align-items: end; overflow: hidden; color: var(--foam); }
-.space__media { position: absolute; inset: 0; }
+.space__media { position: absolute; inset: 0; z-index: 0; }
 .space__media .ph { background: var(--espresso-2); }
 .space__media .ph img { transform: scale(1.15); will-change: transform; }
 .space::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
     linear-gradient(90deg, rgba(24,14,9,.9) 0%, rgba(24,14,9,.78) 34%, rgba(24,14,9,.35) 62%, rgba(24,14,9,.1) 100%),
     linear-gradient(180deg, rgba(24,14,9,.25) 0%, rgba(24,14,9,0) 35%, rgba(24,14,9,.6) 100%);
 }
-.space__copy { position: relative; z-index: 1; padding: clamp(60px, 8vw, 120px) var(--gutter); max-width: 760px; text-shadow: 0 1px 24px rgba(24,14,9,.35); }
+.space__copy { position: relative; z-index: 2; padding: clamp(60px, 8vw, 120px) var(--gutter); max-width: 760px; text-shadow: 0 1px 24px rgba(24,14,9,.35); }
 .space__copy .eyebrow { color: var(--latte); }
 .space__copy em { color: var(--latte); }
 .space__copy p:not(.eyebrow) { margin: 22px 0 30px; font-size: 18px; line-height: 1.65; color: rgba(251,247,241,.92); max-width: 460px; }

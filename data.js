@@ -9,6 +9,7 @@ window.LB = {
   brand: {
     name: 'Tu Bakery',
     instagram: 'https://www.instagram.com/',  // [Supuesto] reemplazar por el perfil real
+    igHandle: '@tubakery.lima',          // [Supuesto] usuario de Instagram que se muestra en la galería
     whatsapp: '51900000000',            // [Supuesto] reemplazar por el número real (código país + número)
     address: 'Lima, Perú',               // [Supuesto] reemplazar por la dirección real
     mapsQuery: 'Panadería Lima',

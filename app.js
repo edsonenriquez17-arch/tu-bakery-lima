@@ -103,7 +103,7 @@
     const isNow = b.nowIdx >= 0;
     const item = byId[feat.item];
     $('#ovenNow').innerHTML = `<div class="ph" data-img="${feat.item}"></div><div><small>${isNow ? 'Recién salido · ' + feat.t : 'Próxima horneada · ' + feat.t}</small><b>${esc(feat.label)}</b><p>${esc(item.notes)} · ${money(item.price)}</p></div>`;
-    $('#heroLive').innerHTML = `<span class="dot">🥐</span><span>${isNow ? `Saliendo del horno: <b>${esc(feat.label)}</b>` : `Próxima horneada ${feat.t}: <b>${esc(feat.label)}</b>`}</span>`;
+    $('#heroLive').innerHTML = `<span class="dot">${icon('bake', 18)}</span><span>${isNow ? `Saliendo del horno: <b>${esc(feat.label)}</b>` : `Próxima horneada ${feat.t}: <b>${esc(feat.label)}</b>`}</span>`;
     mountAll($('#ovenNow'));
     observeReveals(tl);
     // línea de progreso del día
@@ -397,10 +397,22 @@
   }
 
   /* ---------- Quiz ---------- */
+  // Íconos de línea (trazo fino, monocromo) — heredan color con currentColor
+  const ICON = {
+    sunrise: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0"/><path d="M12 4.5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6M9.5 6.5 12 4l2.5 2.5"/><path d="M8 21h8"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M16.5 3.5v2.5M15.25 4.75h2.5"/>',
+    sweet: '<path d="M3.5 18.5 12 6l8.5 12.5z"/><path d="M3.5 18.5h17v1.5h-17zM8 12.5h8"/><circle cx="12" cy="4" r="1.2"/>',
+    savory: '<path d="M4 12.5c0-4 3.6-7 8-7s8 3 8 7"/><path d="M3 12.5h18M4.5 15.5h15M5 15.5c0 2 1.5 3 3 3h8c1.5 0 3-1 3-3"/>',
+    hot: '<path d="M4.5 10h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11.5h1.5a2.5 2.5 0 0 1 0 5h-1.6M3 21.5h15"/><path d="M8.5 3c-.8 1 .8 2 0 3.5M12.5 3c-.8 1 .8 2 0 3.5"/>',
+    cold: '<path d="M6 4h12l-1.6 15.2a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8z"/><path d="M6.6 9.5h10.8"/><rect x="9" y="11.5" width="3.2" height="3.2" rx=".6"/><rect x="12.4" y="14.2" width="2.8" height="2.8" rx=".6"/><path d="M13.5 4 15 1.5"/>',
+    bake: '<path d="M3 15.5c1.5-5 4.5-8 9-8s7.5 3 9 8c-2 1.5-4 2-9 2s-7-.5-9-2z"/><path d="M8 9l1.5 7M12 7.5v9.5M16 9l-1.5 7"/>'
+  };
+  const icon = (k, size = 24) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
   const QUIZ = [
-    { q: '¿En qué momento estás?', o: [['🌅', 'Mañana', 'Empezando el día', 'm'], ['☀️', 'Tarde', 'La pausa merecida', 't'], ['🌙', 'Noche', 'Antojo de último momento', 'n']] },
-    { q: '¿Qué se te antoja?', o: [['🍰', 'Algo dulce', 'Postre, glaseado, chocolate', 'd'], ['🥪', 'Algo salado', 'Algo para llenar', 's']] },
-    { q: '¿Caliente o frío?', o: [['☕', 'Caliente', 'Taza humeante', 'c'], ['🧊', 'Frío', 'Con mucho hielo', 'f']] }
+    { q: '¿En qué momento estás?', o: [['sunrise', 'Mañana', 'Empezando el día', 'm'], ['sun', 'Tarde', 'La pausa merecida', 't'], ['moon', 'Noche', 'Antojo de último momento', 'n']] },
+    { q: '¿Qué se te antoja?', o: [['sweet', 'Algo dulce', 'Postre, glaseado, chocolate', 'd'], ['savory', 'Algo salado', 'Algo para llenar', 's']] },
+    { q: '¿Caliente o frío?', o: [['hot', 'Caliente', 'Taza humeante', 'c'], ['cold', 'Frío', 'Con mucho hielo', 'f']] }
   ];
   function quizResult(a) {
     const [time, taste, temp] = a;
@@ -416,7 +428,7 @@
     if (step < QUIZ.length) {
       const s = QUIZ[step];
       body.innerHTML = `<div class="q"><p class="q__step">Pregunta ${step + 1} de ${QUIZ.length}</p><h3 class="q__title">${s.q}</h3>
-        <div class="q__opts">${s.o.map(o => `<button class="q__opt" data-v="${o[3]}"><span>${o[0]}</span><div><b>${o[1]}</b><small>${o[2]}</small></div></button>`).join('')}</div></div>`;
+        <div class="q__opts">${s.o.map(o => `<button class="q__opt" data-v="${o[3]}"><span class="q__ico">${icon(o[0])}</span><div><b>${o[1]}</b><small>${o[2]}</small></div><span class="q__arrow" aria-hidden="true">→</span></button>`).join('')}</div></div>`;
       $$('.q__opt', body).forEach(b => b.addEventListener('click', () => renderQuiz(step + 1, [...ans, b.dataset.v])));
       return;
     }
@@ -498,6 +510,7 @@
   function renderInfo() {
     const ig = D.brand.instagram || 'https://www.instagram.com/';
     $('#igLink').href = ig; $('#igFoot').href = ig;
+    if (D.brand.igHandle) $('#igHandle').textContent = D.brand.igHandle;
     $('#addr').textContent = D.brand.address;
     $('#mapsLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.brand.mapsQuery)}`;
     $('#waLink').href = wa('Hola Tu Bakery 👋');
@@ -562,19 +575,9 @@
       });
       b.addEventListener('pointerleave', () => (b.style.transform = ''));
     });
-    // Parallax del hero
-    const floats = $$('.float');
-    let px = 0, py = 0;
-    $('#hero').addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; });
     (function loop() {
       cx += (mx - cx) * .18; cy += (my - cy) * .18;
       cur.style.transform = `translate(${cx}px, ${cy}px)`;
-      if (scrollY < innerHeight) {
-        floats.forEach(f => {
-          const d = +f.dataset.depth;
-          f.style.transform = `translate(${px * d}px, ${py * d - scrollY * d / 120}px)`;
-        });
-      }
       requestAnimationFrame(loop);
     })();
   }

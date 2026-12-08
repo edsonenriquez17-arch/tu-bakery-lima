@@ -618,7 +618,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 300; pointer-eve
   .gallery__grid button { border-radius: 12px; }
   .gallery__cap { opacity: 1; transform: none; font-size: 10.5px; }
   .gallery__grid button::after { opacity: 1; }
-  .gallery__head { flex-direction: column; align-items: flex-start; }
   .modal { padding: 0; place-items: end stretch; }
   .modal__sheet { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; max-height: 92svh; border-radius: 26px 26px 0 0; overflow-y: auto; animation-name: sheetUp; }
   .modal.closing .modal__sheet { animation: sheetDown .35s var(--ease-io) forwards; }
@@ -645,5 +644,5 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 300; pointer-eve
 .gallery__head .sec-head__sub { margin-top: 14px; }
 .gallery__handle { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 .gallery__handle span { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
-@media (max-width: 900px) { .gallery__handle { align-items: flex-start; } }
+@media (max-width: 900px) { .gallery__head { flex-direction: column; align-items: flex-start; } .gallery__handle { align-items: flex-start; } }
 .btn svg { margin-right: 8px; vertical-align: -3px; }
